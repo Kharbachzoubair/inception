@@ -1,0 +1,5 @@
+.env
+data/
+db_data/
+wp_files/
+.DS_Store

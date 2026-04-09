@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zkharbac - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #0a0a0a;
+            color: #00ff00;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid #00ff00;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #00cc00;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .skill {
+            border: 1px solid #00ff00;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .projects {
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .project {
+            border-left: 3px solid #00ff00;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .project h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project p {
+            color: #00cc00;
+            font-size: 0.9rem;
+        }
+
+        .links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        a {
+            color: #00ff00;
+            text-decoration: none;
+            border-bottom: 1px solid #00ff00;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #00ff00;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .ascii {
+            font-size: 0.7rem;
+            margin-bottom: 2rem;
+            color: #00aa00;
+            white-space: pre;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ascii">
+  _  _   _____   ___  ___  _  _  ___   ___   ___   ___
+ | || | |_  / | / __|| _ \| || ||   \ | _ \ / _ \ / __|
+ |_  _|  / /| || (__ |  _/|_  _|| |) ||  _/| (_) |\__ \
+   |_|  /___|_| \___||_|    |_| |___/ |_|   \___/ |___/
+        </div>
+
+        <h1>zkharbac <span class="cursor"></span></h1>
+        <h2>42 Student | System Administrator</h2>
+
+        <div class="skills">
+            <div class="skill">Docker</div>
+            <div class="skill">Linux</div>
+            <div class="skill">Nginx</div>
+            <div class="skill">MariaDB</div>
+            <div class="skill">WordPress</div>
+            <div class="skill">C/C++</div>
+            <div class="skill">Shell</div>
+            <div class="skill">Git</div>
+        </div>
+
+        <div class="projects">
+            <div class="project">
+                <h3>→ Inception</h3>
+                <p>Docker infrastructure with NGINX, WordPress, MariaDB</p>
+            </div>
+            <div class="project">
+                <h3>→ 42 School</h3>
+                <p>Student at 42 Network - Learning system administration</p>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="https://github.com/zkharbac">GitHub</a>
+            <a href="https://zkharbac.42.fr">WordPress</a>
+        </div>
+    </div>
+</body>
+</html>
