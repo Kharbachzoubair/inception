@@ -6,17 +6,16 @@ RUN apt-get update && apt-get install -y \
     wget \
     && rm -rf /var/lib/apt/lists/*
 
-# Use -p to create the parent directory if it's missing
-RUN mkdir -p /var/www/html && \
-    wget -q https://www.adminer.org/latest.php -O /var/www/html/adminer.php
+RUN mkdir -p /var/www/html
 
-# Make sure the web user owns the file
-RUN chown -R www-data:www-data /var/www/html
+RUN wget -q https://www.adminer.org/latest.php \
+    -O /var/www/html/adminer.php
 
-EXPOSE 8080
+RUN chmod 755 /var/www/html/adminer.php
 
-# Your setup script
 COPY tools/adminer-setup.sh /usr/local/bin/adminer-setup.sh
 RUN chmod +x /usr/local/bin/adminer-setup.sh
+
+EXPOSE 8080
 
 ENTRYPOINT ["/usr/local/bin/adminer-setup.sh"]

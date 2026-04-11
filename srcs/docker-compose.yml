@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   mariadb:
@@ -34,6 +33,8 @@ services:
     image: nginx
     depends_on:
       - wordpress
+      - adminer
+      - website
     ports:
       - "443:443"
     volumes:
@@ -75,8 +76,8 @@ services:
     image: adminer
     depends_on:
       - mariadb
-    ports:
-      - "8080:8080"
+    expose:
+      - "8080"
     networks:
       - inception
     restart: unless-stopped
@@ -85,8 +86,8 @@ services:
     build: ./requirements/bonus/website
     container_name: website
     image: website
-    ports:
-      - "80:80"
+    expose:
+      - "80"
     networks:
       - inception
     restart: unless-stopped
@@ -96,7 +97,7 @@ services:
     container_name: portainer
     image: portainer
     ports:
-      - "9443:9000"
+      - "9443:9443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - portainer_data:/data

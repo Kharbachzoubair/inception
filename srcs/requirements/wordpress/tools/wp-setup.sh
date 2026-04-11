@@ -5,11 +5,9 @@ WP_DIR=/var/www/html
 mkdir -p $WP_DIR
 
 echo "waiting for mariadb..."
-while ! mysqladmin ping -h mariadb \
-    -u ${MYSQL_USER} \
-    -p${MYSQL_PASSWORD} \
-    --silent 2>/dev/null; do
-    sleep 2
+until mysql -h mariadb -u ${MYSQL_USER} -p${MYSQL_PASSWORD} -e "SELECT 1;" > /dev/null 2>&1; do
+    echo "mariadb not ready yet, waiting..."
+    sleep 3
 done
 echo "mariadb is ready!"
 
@@ -43,7 +41,6 @@ if [ ! -f "$WP_DIR/wp-config.php" ]; then
         --path=$WP_DIR \
         --allow-root
 
-    # install and configure redis cache
     wp plugin install redis-cache \
         --activate \
         --path=$WP_DIR \
