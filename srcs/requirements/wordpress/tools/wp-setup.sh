@@ -5,7 +5,7 @@ WP_DIR=/var/www/html
 mkdir -p $WP_DIR
 
 echo "waiting for mariadb..."
-until mysql -h mariadb -u ${MYSQL_USER} -p${MYSQL_PASSWORD} -e "SELECT 1;" > /dev/null 2>&1; do
+until mysql -h mariadb -P 3306 -u ${MYSQL_USER} -p${MYSQL_PASSWORD} -e "SELECT 1;" > /dev/null 2>&1; do
     echo "mariadb not ready yet, waiting..."
     sleep 3
 done
